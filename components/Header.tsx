@@ -1,0 +1,6 @@
+'use client';
+import Link from 'next/link';import {Search,Heart,ShoppingBag,Menu} from 'lucide-react';import {useStore} from '@/context/StoreContext';import {useState} from 'react';
+export default function Header(){const {bagCount,wishlist}=useStore();const [q,setQ]=useState('');const [menu,setMenu]=useState(false);return <>
+ <div className="topline">FREE DELIVERY OVER KSh 3,000 <span>|</span> EASY 7-DAY RETURNS</div>
+ <header className="header"><button className="mobile-menu icon-button" onClick={()=>setMenu(!menu)} aria-label="Toggle menu"><Menu/></button><Link href="/" className="logo">DANIEL<span>STYLES</span></Link><nav className={menu?'nav open':'nav'}><Link href="/shop?category=Dresses">WOMEN</Link><Link href="/shop?category=T-Shirts">MEN</Link><Link href="/shop?category=Sneakers">SHOES</Link><Link className="sale-link" href="/shop?sale=true">SALE</Link></nav><form className="search" action="/shop"><input name="q" placeholder="Search for items and brands" aria-label="Search products"/><button aria-label="Search"><Search size={19}/></button></form><div className="header-actions"><Link href="/shop?wishlist=true" className="icon-button" aria-label="Wishlist"><Heart/><small>{wishlist.length||''}</small></Link><Link href="/bag" className="icon-button" aria-label="Shopping bag"><ShoppingBag/><small>{bagCount}</small></Link></div></header>
+ </>}
