@@ -1,6 +1,6 @@
 export type Product = { id:string; name:string; brand:string; price:number; oldPrice?:number; colours:string[]; sizes:string[]; category:string; isNew:boolean; stock:number; images:string[]; description:string };
 const img=(id:string,w=900)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
-export const products:Product[] = [
+const featuredProducts:Product[] = [
 {id:'tee-01',name:'Essential Oversized T-Shirt',brand:'DS Studio',price:1200,colours:['Black','White','Blue'],sizes:['S','M','L','XL'],category:'T-Shirts',isNew:true,stock:18,images:[img('photo-1521572163474-6864f9cf17ab'),img('photo-1503341504253-dff4815485f1'),img('photo-1523398002811-999ca8dec234')],description:'A relaxed-fit cotton essential with a clean silhouette. Made for everyday rotation.'},
 {id:'tee-02',name:'Graphic Print Cotton Tee',brand:'Weekday',price:1500,oldPrice:1900,colours:['White','Black'],sizes:['S','M','L','XL'],category:'T-Shirts',isNew:false,stock:7,images:[img('photo-1503342217505-b0a15ec3261c'),img('photo-1521572163474-6864f9cf17ab')],description:'Soft cotton jersey with a bold graphic front and an easy regular fit.'},
 {id:'hood-01',name:'Heavyweight Pullover Hoodie',brand:'DS Studio',price:2800,colours:['Black','Grey','Blue'],sizes:['S','M','L','XL'],category:'Hoodies',isNew:true,stock:12,images:[img('photo-1556821840-3a63f95609a7'),img('photo-1578681994506-b8f463449011')],description:'A substantial fleece-backed hoodie with a roomy hood and ribbed trims.'},
@@ -26,3 +26,48 @@ export const products:Product[] = [
 {id:'shoe-05',name:'Mesh Panel Trainers',brand:'DS Sport',price:3300,colours:['White','Blue','Black'],sizes:['39','40','41','42','43','44','45'],category:'Sneakers',isNew:true,stock:16,images:[img('photo-1495555961986-6d4c1ecb7be3')],description:'Lightweight trainers with breathable mesh panels and a cushioned footbed.'},
 {id:'shoe-06',name:'Everyday Slip On Sneakers',brand:'DS Studio',price:2800,colours:['Black','White'],sizes:['39','40','41','42','43','44'],category:'Sneakers',isNew:false,stock:12,images:[img('photo-1525966222134-fcfa99b8ae77')],description:'Easy slip-on sneakers with a clean upper and flexible everyday sole.'}
 ];
+
+// Expanded sample catalogue: 120 additional styles across clothing and footwear.
+// These are demo listings; replace sample stock, prices and imagery with supplier data before taking orders.
+type CatalogueGroup = {
+  category:string; brand:string; names:string[]; price:number; colours:string[];
+  sizes:string[]; images:string[]; description:string;
+};
+const catalogueGroups:CatalogueGroup[] = [
+  {category:'T-Shirts',brand:'DS Studio',names:['Premium Cotton Crew Tee','Relaxed Fit Essential Tee','Vintage Wash Graphic Tee','Heavyweight Boxy Tee','Minimal Logo T-Shirt','Striped Everyday Tee','Longline Cotton Tee','Ribbed Fitted T-Shirt','Oversized Street Tee','Classic V-Neck Tee'],price:1100,colours:['Black','White','Blue','Grey'],sizes:['S','M','L','XL'],images:['photo-1521572163474-6864f9cf17ab','photo-1503341504253-dff4815485f1'],description:'A versatile everyday T-shirt made for easy styling and comfortable all-day wear.'},
+  {category:'Hoodies',brand:'Northline',names:['Essential Pullover Hoodie','Relaxed Zip Hoodie','Minimal Fleece Hoodie','Colour Block Hoodie','Oversized Street Hoodie','Core Logo Hoodie','Heavyweight Lounge Hoodie','Half Zip Sweatshirt','Classic College Hoodie','Brushed Cotton Hoodie'],price:2700,colours:['Black','Grey','Blue','White'],sizes:['S','M','L','XL'],images:['photo-1556821840-3a63f95609a7','photo-1578681994506-b8f463449011'],description:'A comfortable fleece layer with a relaxed shape for cool days and casual outfits.'},
+  {category:'Jeans',brand:'Weekday',names:['Classic Straight Jeans','High Rise Skinny Jeans','Relaxed Fit Denim','Wide Leg Blue Jeans','Tapered Everyday Jeans','Vintage Wash Mom Jeans','Black Slim Denim','Distressed Street Jeans','Dark Wash Bootcut Jeans','Loose Fit Utility Denim'],price:3300,colours:['Blue','Black','Grey'],sizes:['S','M','L','XL'],images:['photo-1541099649105-f69ad21f3246','photo-1542272604-787c3835535d'],description:'Everyday denim with a comfortable fit and easy-to-style finish.'},
+  {category:'Dresses',brand:'ASRA',names:['Floral Wrap Dress','Everyday Shirt Dress','Sleeveless Midi Dress','Ribbed Bodycon Dress','Tiered Summer Dress','Satin Occasion Dress','Puff Sleeve Mini Dress','Classic Black Midi Dress','Printed Casual Dress','Elegant Maxi Dress'],price:2900,colours:['Black','Red','Blue','White'],sizes:['S','M','L','XL'],images:['photo-1595777457583-95e059d581b8','photo-1566174053879-31528523f8ae'],description:'A versatile dress with a flattering silhouette for everyday plans and special occasions.'},
+  {category:'Shirts',brand:'DS Studio',names:['Oxford Button Down Shirt','Linen Blend Shirt','Relaxed Fit Poplin Shirt','Striped Casual Shirt','Short Sleeve Resort Shirt','Classic White Shirt','Textured Work Shirt','Oversized Checked Shirt','Denim Button Shirt','Smart Casual Shirt'],price:2200,colours:['White','Blue','Black','Grey'],sizes:['S','M','L','XL'],images:['photo-1598033129183-c4f50c736f10','photo-1603252109303-2751441dd157'],description:'A smart-casual shirt with a clean finish that works for weekdays and weekends.'},
+  {category:'Jackets',brand:'Northline',names:['Lightweight Bomber Jacket','Classic Denim Jacket','Utility Field Jacket','Quilted Everyday Jacket','Minimal Zip Jacket','Relaxed Track Jacket','Hooded Windbreaker','Faux Leather Biker Jacket','Coach Street Jacket','Padded Puffer Jacket'],price:4200,colours:['Black','Blue','Grey'],sizes:['S','M','L','XL'],images:['photo-1551028719-00167b16eac5','photo-1544923246-77307dd654cb'],description:'A practical outer layer designed to finish casual looks and add an extra layer of warmth.'},
+  {category:'Trousers',brand:'Weekday',names:['Tailored Straight Trousers','Relaxed Fit Chinos','Wide Leg Smart Trousers','Slim Fit Office Pants','Pleated Front Trousers','Cargo Utility Pants','Everyday Tapered Pants','Linen Blend Trousers','Classic Black Pants','Drawstring Casual Trousers'],price:2800,colours:['Black','Grey','Blue','White'],sizes:['S','M','L','XL'],images:['photo-1473966968600-fa801b869a1a','photo-1506629905607-d9a8a9b2b1d5'],description:'Comfortable, easy-to-style trousers for work, weekends and everything in between.'},
+  {category:'Shorts',brand:'DS Sport',names:['Cotton Everyday Shorts','Relaxed Denim Shorts','Active Training Shorts','Tailored Summer Shorts','Utility Cargo Shorts','Lightweight Running Shorts','Classic Chino Shorts','Drawstring Lounge Shorts','Bermuda City Shorts','Mesh Sports Shorts'],price:1600,colours:['Black','Grey','Blue','White'],sizes:['S','M','L','XL'],images:['photo-1591195853828-11db59a44f6b','photo-1562183241-b937e95585b6'],description:'An easy warm-weather staple with a comfortable fit and practical everyday styling.'},
+  {category:'Skirts',brand:'Motel',names:['Pleated Mini Skirt','Satin Midi Skirt','Denim A-Line Skirt','High Waist Pencil Skirt','Floral Wrap Skirt','Classic Black Mini Skirt','Linen Blend Midi Skirt','Tiered Casual Skirt','Straight Denim Skirt','Flowy Summer Maxi Skirt'],price:2300,colours:['Black','White','Blue','Red'],sizes:['S','M','L','XL'],images:['photo-1583496661160-fb5886a0aaaa','photo-1577900232427-18219b9166a0'],description:'A versatile skirt designed for effortless outfits and easy day-to-night styling.'},
+  {category:'Activewear',brand:'DS Sport',names:['Performance Training Leggings','Support Sports Bra','Quick Dry Gym Tee','Seamless Active Set','High Waist Yoga Pants','Lightweight Running Top','Training Biker Shorts','Zip Front Sports Jacket','Everyday Joggers','Breathable Workout Vest'],price:1900,colours:['Black','Grey','Blue'],sizes:['S','M','L','XL'],images:['photo-1518611012118-696072aa579a','photo-1506629905607-d9a8a9b2b1d5'],description:'A flexible activewear essential for training sessions, walks and everyday movement.'},
+  {category:'Sneakers',brand:'DS Sport',names:['Everyday Court Sneakers','Retro Running Trainers','Low Top Street Sneakers','Chunky Sole Trainers','Minimal White Sneakers','Mesh Comfort Runners','Canvas Lace Up Shoes','Colour Panel Sneakers','Classic Skate Sneakers','Lightweight Walking Shoes'],price:3600,colours:['White','Black','Blue','Grey'],sizes:['39','40','41','42','43','44','45'],images:['photo-1542291026-7eec264c27ff','photo-1552346154-21d32810aba3'],description:'A comfortable everyday sneaker with a versatile profile and cushioned feel.'},
+  {category:'Heels',brand:'ASRA',names:['Classic Block Heel','Strappy Evening Heels','Pointed Toe Pumps','Low Kitten Heel','Minimal Slingback Heels','Ankle Strap Sandals','Sculpted Occasion Heels','Square Toe Heels','Elegant Mid Heel','Statement Party Heels'],price:3200,colours:['Black','Red','White'],sizes:['39','40','41','42'],images:['photo-1543163521-1bf539c55dd2','photo-1515886657613-9f3515b0c78f'],description:'An occasion-ready heel designed to complement dressy and smart-casual outfits.'},
+  {category:'Boots',brand:'Northline',names:['Classic Chelsea Boots','Lace Up Ankle Boots','Chunky Sole Combat Boots','Minimal Leather Boots','Everyday Suede Boots','Side Zip Ankle Boots','Utility Lace Boots','Smart Casual Chukka Boots','Platform Street Boots','Weather Ready Mid Boots'],price:4300,colours:['Black','Brown'],sizes:['39','40','41','42','43','44','45'],images:['photo-1608256246200-53e635b5b65f','photo-1638247025967-b4e38f787b76'],description:'A durable boot with a versatile shape for everyday outfits and changing weather.'}
+];
+
+const expandedProducts:Product[] = catalogueGroups.flatMap((group, groupIndex) =>
+  group.names.map((name, itemIndex) => {
+    const price = group.price + (itemIndex % 5) * 200;
+    const id = 'extra-' + group.category.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '-' + String(itemIndex + 1).padStart(2,'0');
+    return {
+      id,
+      name,
+      brand:group.brand,
+      price,
+      ...(itemIndex % 4 === 1 ? {oldPrice:price + 500} : {}),
+      colours:group.colours,
+      sizes:group.sizes,
+      category:group.category,
+      isNew:itemIndex % 3 === 0,
+      stock:6 + ((groupIndex * 7 + itemIndex * 3) % 20),
+      images:group.images.map(imageId => img(imageId)),
+      description:group.description
+    };
+  })
+);
+
+export const products:Product[] = [...featuredProducts, ...expandedProducts];
